@@ -22,7 +22,7 @@ class Solution {
         return pathRootToP.get(i - 1);
     }
     void paths(TreeNode root, TreeNode p , TreeNode q , List<TreeNode> currPath, List<List<TreeNode>> pathArrs){
-        if(root == null){
+        if(root == null || pathArrs.size() == 2){
             return;
         }
         currPath.add(root);
