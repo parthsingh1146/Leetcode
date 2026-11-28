@@ -14,15 +14,12 @@ class Solution {
         paths(root,p,q,currPath,pathArrs);
         List<TreeNode> pathRootToP = pathArrs.get(0);
         List<TreeNode> pathRootToQ = pathArrs.get(1);
-
-        for(int i = pathRootToP.size() - 1;i>=0;i--){
-            for(int j = pathRootToQ.size() - 1;j>=0;j--){
-                if(pathRootToP.get(i).val == pathRootToQ.get(j).val){
-                    return pathRootToP.get(i);
-                }
-            }
+        int i = 0;
+        while(i < pathRootToP.size() && i < pathRootToQ.size() 
+        && pathRootToP.get(i).val == pathRootToQ.get(i).val){
+            i++;
         }
-        return root;
+        return pathRootToP.get(i - 1);
     }
     void paths(TreeNode root, TreeNode p , TreeNode q , List<TreeNode> currPath, List<List<TreeNode>> pathArrs){
         if(root == null){
