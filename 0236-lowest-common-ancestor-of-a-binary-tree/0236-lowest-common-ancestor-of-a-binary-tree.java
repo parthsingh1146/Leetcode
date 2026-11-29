@@ -9,28 +9,18 @@
  */
 class Solution {
     public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
-        List<TreeNode> currPath = new ArrayList<>();
-        List<List<TreeNode>> pathArrs = new ArrayList<>();
-        paths(root,p,q,currPath,pathArrs);
-        List<TreeNode> pathRootToP = pathArrs.get(0);
-        List<TreeNode> pathRootToQ = pathArrs.get(1);
-        int i = 0;
-        while(i < pathRootToP.size() && i < pathRootToQ.size() 
-        && pathRootToP.get(i).val == pathRootToQ.get(i).val){
-            i++;
+        if(root == null || root == p || root == q){
+            return root;
         }
-        return pathRootToP.get(i - 1);
-    }
-    void paths(TreeNode root, TreeNode p , TreeNode q , List<TreeNode> currPath, List<List<TreeNode>> pathArrs){
-        if(root == null || pathArrs.size() == 2){
-            return;
+        TreeNode leftN = lowestCommonAncestor(root.left,p,q);
+        TreeNode rightN = lowestCommonAncestor(root.right,p,q);
+
+        if(leftN != null && rightN != null){
+            return root;
         }
-        currPath.add(root);
-        if(root.val == p.val || root.val == q.val){
-            pathArrs.add(new ArrayList<>(currPath));
+        if(leftN != null){
+            return leftN;
         }
-        paths(root.left,p ,q,currPath,pathArrs);
-        paths(root.right,p ,q,currPath,pathArrs);
-        currPath.removeLast();
+        return rightN;
     }
 }
