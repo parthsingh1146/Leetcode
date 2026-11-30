@@ -1,15 +1,11 @@
 class Cashier {
     int n;
     int discount;
-    int[] products;
-    int[] prices;
     int call = 1;
     HashMap<Integer,Integer> map = new HashMap<>();
     public Cashier(int n, int discount, int[] products, int[] prices) {
         this.n = n;
         this.discount = discount;
-        this.products = products;
-        this.prices = prices;
         for(int i = 0;i<products.length;i++){
             map.put(products[i],prices[i]);
         }
