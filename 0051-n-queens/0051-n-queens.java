@@ -1,69 +1,60 @@
 class Solution {
     public List<List<String>> solveNQueens(int n) {
-        List<List<String>> ans = new ArrayList<>();
         char[][] board = new char[n][n];
         for(int i = 0;i<n;i++){
-            Arrays.fill(board[i] ,'.');
+            Arrays.fill(board[i],'.');
         }
-        int colIndex = 0;
-        solve(board,colIndex, n, ans);
+        List<List<String>> ans = new ArrayList<>();
+        solve(n,0,ans,board);
         return ans;
     }
-    void solve(char[][] board,int colIndex,int n, List<List<String>> ans){
-        // Base Case
-        if(colIndex >=n){
-            List<String> list = new ArrayList<>();
+    void solve(int n , int row, List<List<String>> ans, char[][] board){
+        if(row == n){
+            List<String> curr = new ArrayList<>();
             for(int i = 0;i<n;i++){
-                list.add(new String(board[i]));
+                curr.add(new String(board[i]));
             }
-            ans.add(list);
+            ans.add(curr);
             return;
         }
-
-        // 1 case
-        for(int rowIndex = 0;rowIndex<n;rowIndex++){
-            if(isSafeToMove(rowIndex,colIndex,n,board)){
-                board[rowIndex][colIndex] = 'Q';
-                solve(board,colIndex+1, n, ans);
-                // backtracking
-                board[rowIndex][colIndex] = '.';
+        for(int col = 0;col<n;col++){
+            if(canPlaceAt(board,row,col)){
+                board[row][col] = 'Q';
+                solve(n,row+1,ans,board);
+                board[row][col] = '.';
             }
         }
+        return;
     }
-    boolean isSafeToMove(int rowIndex,int colIndex,int n,char[][] board){
-        // left horizontal check
-        int row = rowIndex;
-        int col = colIndex;
-
-        while(col>=0){
-            if(board[row][col] == 'Q'){
+    boolean canPlaceAt(char[][] board ,int row , int col){
+        // check top
+        int r = row;
+        int c = col;
+        while( r >= 0 ){
+            if(board[r][c] == 'Q'){
                 return false;
             }
-            col--;
+            r--;
         }
-
-        // upper diagonal check
-        row = rowIndex;
-        col = colIndex;
-
-        while(row>=0 && col>=0){
-            if(board[row][col] == 'Q'){
+        // check top left
+        r = row;
+        c = col;
+        while(r>= 0 && c >= 0){
+            if(board[r][c] == 'Q'){
                 return false;
             }
-            row--;
-            col--;
+            r--;
+            c--;
         }
-
-        // lower diagonal check
-        row = rowIndex;
-        col = colIndex;
-
-        while(row<n && col>=0){
-            if(board[row][col] == 'Q'){
+        // check top right
+        r = row;
+        c = col;
+        while(r>= 0 && c < board.length){
+            if(board[r][c] == 'Q'){
                 return false;
             }
-            row++;
-            col--;
+            r--;
+            c++;
         }
         return true;
     }
