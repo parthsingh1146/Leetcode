@@ -16,14 +16,14 @@
 class Solution {
     public List<List<Integer>> levelOrder(TreeNode root) {
         List<List<Integer>> ans = new ArrayList<>();
-        Deque<TreeNode> queue = new ArrayDeque<>();
         if(root == null){
             return ans;
         }
+        Deque<TreeNode> queue = new ArrayDeque<>();
         queue.offer(root);
         while(!queue.isEmpty()){
             int n = queue.size();
-            List<Integer> list = new ArrayList<>();
+            List<Integer> list = new ArrayList<>(n);
             for(int i = 0;i<n;i++){
                 TreeNode curr = queue.poll();
                 list.add(curr.val);
