@@ -15,24 +15,22 @@
  */
 class Solution {
     public TreeNode buildTree(int[] preorder, int[] inorder) {
-        if(preorder.length == 0 || inorder.length == 0){
+        HashMap<Integer,Integer> mapOfIn = new HashMap<>();
+        for(int i = 0;i<inorder.length;i++){
+            mapOfIn.put(inorder[i],i);
+        }
+        return helper(0,preorder.length - 1,0,inorder.length - 1,preorder,mapOfIn);
+    }
+    TreeNode helper(int preStart ,int preEnd , int inStart , int inEnd, int[] preorder, HashMap<Integer,Integer> mapOfIn){
+        if(preStart > preEnd || inStart > inEnd){
             return null;
         }
-        TreeNode root = new TreeNode(preorder[0]);
-        int part = 0;
-        int val = preorder[0];
-        for(int i = 0;i<inorder.length;i++){
-            if(val == inorder[i]){
-                part = i;
-                break;
-            }
-        }
-        int[] leftPreorder = Arrays.copyOfRange(preorder,1,1+part);
-        int[] rightPreorder = Arrays.copyOfRange(preorder,1+part,preorder.length);
-        int[] leftInorder = Arrays.copyOfRange(inorder,0,part);
-        int[] rightInorder = Arrays.copyOfRange(inorder,part+1,inorder.length);
-        root.left = buildTree(leftPreorder,leftInorder);
-        root.right = buildTree(rightPreorder,rightInorder);
+        int partition = mapOfIn.get(preorder[preStart]);
+        TreeNode root = new TreeNode(preorder[preStart]);
+        int currPreEnd = preStart + (partition - inStart);
+        root.left = helper(preStart + 1 ,currPreEnd ,inStart ,partition - 1, preorder,mapOfIn);
+        preStart = currPreEnd + 1;
+        root.right = helper(preStart,preEnd ,partition + 1,inEnd, preorder,mapOfIn);
         return root;
     }
 }
