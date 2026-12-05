@@ -3,16 +3,14 @@ class Solution {
         Deque<Character> stack = new ArrayDeque<>();
         char[] chars = s.toCharArray();
         for(char c : chars){ 
-            boolean deleted = false;
-            if(!stack.isEmpty() && ((stack.peek() == 'z' && c == 'a' ) || ( stack.peek() == 'a' && c == 'z'))){
-                deleted = true;
+            int diff = 0;
+            if(!stack.isEmpty()){
+                diff = Math.abs(stack.peek() - c);
+            }
+            if(diff == 1 || diff == 25){
                 stack.pop();
             }
-            else if(!stack.isEmpty() && ( stack.peek() == c + 1 || stack.peek() == c - 1)){
-                deleted = true;
-                stack.pop();
-            }
-            if(!deleted)
+            else
             stack.push(c);
         }
         StringBuilder sb = new StringBuilder();
