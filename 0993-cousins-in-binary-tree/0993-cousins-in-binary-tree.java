@@ -19,36 +19,21 @@ class Solution {
     TreeNode parentX = null;
     TreeNode parentY = null;
     public boolean isCousins(TreeNode root, int x, int y) {
-        helper(root,x,y,0);
+        helper(root,null,x,y,0);
         return depthX == depthY && parentX != parentY;
     }
-    void helper(TreeNode root, int x, int y,int depth){
-        if(root == null) return;
-        if(root.left != null){
-            if(root.left.val == x){
-                parentX = root;
-                depthX = depth;
-                return;
-            }
-            if(root.left.val == y){
-                parentY = root;
-                depthY = depth;
-                return;
-            }
-        }
-        if(root.right != null){
-            if(root.right.val == x){
-                parentX = root;
-                depthX = depth;
-                return;
-            }
-            if(root.right.val == y){
-                parentY = root;
-                depthY = depth;
-                return;
-            }
-        }
-        helper(root.left,x,y,depth+1);
-        helper(root.right,x,y,depth+1);
+    void helper(TreeNode node, TreeNode parent, int x, int y, int depth) {
+    if (node == null) return;
+    if (node.val == x) { 
+        parentX = parent; 
+        depthX = depth; 
+        return; 
+    }
+    if (node.val == y) {
+        parentY = parent; 
+        depthY = depth; 
+        return; }
+    helper(node.left, node, x, y, depth + 1);
+    helper(node.right, node, x, y, depth + 1);
     }
 }
