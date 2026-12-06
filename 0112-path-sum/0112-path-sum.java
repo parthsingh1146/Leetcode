@@ -15,12 +15,9 @@
  */
 class Solution {
     public boolean hasPathSum(TreeNode root, int targetSum) {
-        return helper(root,targetSum,0);
-    }
-    boolean helper(TreeNode root, int targetSum, int sum){
         if(root == null) return false;
-        sum += root.val;
-        if(sum == targetSum && root.left == null && root.right == null) return true;
-        return helper(root.left,targetSum,sum) || helper(root.right,targetSum,sum);
+        targetSum -= root.val;
+        if(targetSum == 0 && root.left == null && root.right == null) return true;
+        return hasPathSum(root.left,targetSum) || hasPathSum(root.right,targetSum);
     }
 }
