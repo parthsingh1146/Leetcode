@@ -7,7 +7,6 @@ class Solution {
             canReplace[map[0]][map[1]] = true;
         }
         while(end < s.length()){
-            int minIndex = start;
             boolean correctWindow = true;
             for(int i = 0;i<sub.length();i++){
                 char sChar = s.charAt(start + i);
