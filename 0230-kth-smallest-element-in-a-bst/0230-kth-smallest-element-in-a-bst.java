@@ -14,21 +14,21 @@
  * }
  */
 class Solution {
-    int ans = 0;
+    int ans = -1;
+    int count = 0;
     public int kthSmallest(TreeNode root, int k) {
-        PriorityQueue<Integer> queue = new PriorityQueue<>();
-        helper(root,k,queue);
-        for(int i = 1;i<k;i++){
-            queue.poll();
-        }
-        return queue.peek();
+        helper(root,k);
+        return ans;
     }
-    void helper(TreeNode root , int k , PriorityQueue<Integer> queue){
+    void helper(TreeNode root , int k ){
         if(root == null){
             return;
         }
-        helper(root.left,k,queue);
-        queue.offer(root.val);
-        helper(root.right,k,queue);
+        helper(root.left,k);
+        count++;
+        if(count == k){
+            ans = root.val;
+        }
+        helper(root.right,k);
     }
 }
