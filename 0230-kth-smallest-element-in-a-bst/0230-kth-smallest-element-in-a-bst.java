@@ -21,14 +21,10 @@ class Solution {
         return ans;
     }
     void helper(TreeNode root , int k ){
-        if(root == null){
-            return;
-        }
+        if (root == null || count >= k) return;
         helper(root.left,k);
         count++;
-        if(count == k){
-            ans = root.val;
-        }
+        if(count == k) ans = root.val;
         helper(root.right,k);
     }
 }
