@@ -14,19 +14,13 @@
  * }
  */
 class Solution {
-    int sum = 0;
     public int sumNumbers(TreeNode root) {
-        helper(root,0);
-        return sum;
+        return helper(root,0);
     }
-    void helper(TreeNode root,int value){
-        if(root == null) return;
+    int helper(TreeNode root,int value){
+        if(root == null) return 0;
         value = value * 10 + root.val;
-        if(root.left == null && root.right == null) {
-            sum += value;
-            return;
-        }
-        helper(root.left,value);
-        helper(root.right,value);
+        if(root.left == null && root.right == null) return value;
+        return helper(root.left,value) + helper(root.right,value);
     }
 }
