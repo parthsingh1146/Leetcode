@@ -32,6 +32,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [1832-check-if-the-sentence-is-pangram](https://github.com/parthsingh1146/Leetcode/tree/master/1832-check-if-the-sentence-is-pangram) |
 | [2295-replace-elements-in-an-array](https://github.com/parthsingh1146/Leetcode/tree/master/2295-replace-elements-in-an-array) |
 | [2301-match-substring-after-replacement](https://github.com/parthsingh1146/Leetcode/tree/master/2301-match-substring-after-replacement) |
+| [4048-count-values-with-equally-spaced-occurrences-i](https://github.com/parthsingh1146/Leetcode/tree/master/4048-count-values-with-equally-spaced-occurrences-i) |
 ## String
 |  |
 | ------- |
@@ -142,6 +143,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [3512-minimum-operations-to-make-array-sum-divisible-by-k](https://github.com/parthsingh1146/Leetcode/tree/master/3512-minimum-operations-to-make-array-sum-divisible-by-k) |
 | [3550-smallest-index-with-digit-sum-equal-to-index](https://github.com/parthsingh1146/Leetcode/tree/master/3550-smallest-index-with-digit-sum-equal-to-index) |
 | [3732-maximum-product-of-three-elements-after-one-replacement](https://github.com/parthsingh1146/Leetcode/tree/master/3732-maximum-product-of-three-elements-after-one-replacement) |
+| [4048-count-values-with-equally-spaced-occurrences-i](https://github.com/parthsingh1146/Leetcode/tree/master/4048-count-values-with-equally-spaced-occurrences-i) |
 ## Divide and Conquer
 |  |
 | ------- |
