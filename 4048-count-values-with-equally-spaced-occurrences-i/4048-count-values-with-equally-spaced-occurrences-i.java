@@ -13,10 +13,10 @@ class Solution {
             map.put(nums[i] ,list);
         }
         int count = 0;
-        for(int key : map.keySet()){
-            List<Integer> li = map.get(key);
+        for(List<Integer> li : map.values()){
             if(li.size() == 3)
-                if(li.get(2) - li.get(1) == li.get(1) - li.get(0)) count++;
+                if(li.get(2) - li.get(1) == li.get(1) - li.get(0)) 
+                    count++;
         }
         return count;
     }
