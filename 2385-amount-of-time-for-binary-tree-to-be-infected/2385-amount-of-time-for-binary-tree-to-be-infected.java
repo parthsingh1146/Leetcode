@@ -38,12 +38,13 @@ class Solution {
         return count;
     }
     public int amountOfTime(TreeNode root, int start) {
-        TreeNode startNode = findStart(root,start);
+        TreeNode startNode = null;
         Deque<TreeNode> queue = new ArrayDeque<>();
         queue.offer(root);
         HashMap<TreeNode,TreeNode> parent = new HashMap<>();
         while(!queue.isEmpty()){
             TreeNode curr = queue.poll();
+            if(curr.val == start) startNode = curr;
             if(curr.left != null){
                 queue.offer(curr.left);
                 parent.put(curr.left,curr);
@@ -55,13 +56,5 @@ class Solution {
         }
         HashSet<TreeNode> infected = new HashSet<>();
         return findInfected(startNode,parent,infected);
-    }
-    TreeNode findStart(TreeNode root , int start){
-        if(root == null) return root;
-        if(root.val == start) return root;
-        TreeNode left = findStart(root.left,start);
-        TreeNode right = findStart(root.right,start);
-        if(left != null) return left;
-        return right;
     }
 }
