@@ -15,20 +15,12 @@
  */
 class Solution {
     public TreeNode insertIntoBST(TreeNode root, int val) {
-        if(root == null) return new TreeNode(val);
-        helper(root,null,val);
+        if (root == null) return new TreeNode(val);
+        if (val > root.val) {
+            root.right = insertIntoBST(root.right, val);
+        } else {
+            root.left = insertIntoBST(root.left, val);
+        }
         return root;
-    }
-    void helper(TreeNode root ,TreeNode parent, int val){
-        if(root == null){
-            root = new TreeNode(val);
-            if(val > parent.val) parent.right = root;
-            else parent.left = root;
-            return;
-        }
-        if(root.val < val){
-            helper(root.right,root,val);
-        }
-        else helper(root.left,root,val);
     }
 }
