@@ -18,7 +18,7 @@ class Solution {
         if(start > end) return null;
         TreeNode root = new TreeNode(preorder[start]);
         int curr = start + 1;
-        while(curr < preorder.length && preorder[curr] < root.val){
+        while(curr <= end && preorder[curr] < root.val){
             curr++;
         }
         root.left = createBst(preorder , start + 1 , curr - 1);
