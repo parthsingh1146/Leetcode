@@ -14,23 +14,28 @@
  * }
  */
 class BSTIterator {
-    Deque<Integer> dq = new ArrayDeque<>();
-    void inorderBST(TreeNode root){
-        if(root == null) return;
-        inorderBST(root.left);
-        dq.offer(root.val);
-        inorderBST(root.right);
-    }
+    Deque<TreeNode> st = new ArrayDeque<>();
     public BSTIterator(TreeNode root) {
-        inorderBST(root);
+        while(root!= null){
+            st.push(root);
+            root = root.left;
+        }
     }
     
     public int next() {
-        return dq.poll();
+        TreeNode peek = st.pop();
+        if(peek.right != null){
+            TreeNode curr = peek.right;
+            while(curr!= null){
+            st.push(curr);
+            curr = curr.left;
+        }
+        }
+        return peek.val;
     }
     
     public boolean hasNext() {
-        return !dq.isEmpty();
+        return !st.isEmpty();
     }
 }
 
