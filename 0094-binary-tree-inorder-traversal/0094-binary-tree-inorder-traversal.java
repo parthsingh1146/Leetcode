@@ -15,16 +15,29 @@
  */
 class Solution {
     public List<Integer> inorderTraversal(TreeNode root) {
+        // morris traversal
         List<Integer> ans = new ArrayList<>();
-        inorder(root,ans);
-        return ans;
-    }
-    void inorder(TreeNode root , List<Integer> ans){
-        if(root == null){
-            return;
+        while(root != null){
+            if(root.left == null){
+                ans.add(root.val);
+                root = root.right;
+            }
+            else{
+                TreeNode prev = root.left;
+                while(prev.right != null && prev.right != root){
+                    prev = prev.right;
+                }
+                if(prev.right == null){
+                    prev.right = root;
+                    root = root.left;
+                }
+                if(prev.right == root){
+                    ans.add(root.val);
+                    prev.right = null;
+                    root = root.right;
+                }
+            }
         }
-        inorder(root.left,ans);
-        ans.add(root.val);
-        inorder(root.right,ans);
+        return ans;
     }
 }
