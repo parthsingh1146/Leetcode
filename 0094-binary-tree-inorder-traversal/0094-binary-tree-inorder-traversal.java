@@ -31,7 +31,7 @@ class Solution {
                     prev.right = root;
                     root = root.left;
                 }
-                if(prev.right == root){
+                else{
                     ans.add(root.val);
                     prev.right = null;
                     root = root.right;
