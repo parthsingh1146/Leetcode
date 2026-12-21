@@ -13,8 +13,8 @@ class Solution {
             }
         }
         if(pureCount == 0) return 0;
-        int minutes = -1;
-        while(!queue.isEmpty()){
+        int minutes = 0;
+        while(!queue.isEmpty() && pureCount > 0){
             int n = queue.size();
             for(int k = 0;k<n;k++){
                 int[] curr = queue.poll();
