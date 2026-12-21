@@ -9,12 +9,13 @@ class Solution {
             {0,-1}
         };
         int startColor = image[sr][sc];
+        if (startColor == color) return image;
         image[sr][sc] = color;
         while(!queue.isEmpty()){
             int[] curr = queue.poll();
-            for(int i = 0; i < dir.length;i++){
-                int nr = curr[0] + dir[i][0];
-                int nc = curr[1] + dir[i][1];
+            for(int[] d : dir){
+                int nr = curr[0] + d[0];
+                int nc = curr[1] + d[1];
                 if(nr >= 0 && nr < image.length && nc >= 0 && nc < image[nr].length && (image[nr][nc] == startColor) && image[nr][nc] != color){
                     image[nr][nc] = color;
                     queue.offer(new int[]{nr , nc});
