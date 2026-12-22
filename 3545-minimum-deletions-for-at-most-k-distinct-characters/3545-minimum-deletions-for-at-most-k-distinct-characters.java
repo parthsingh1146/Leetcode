@@ -11,8 +11,8 @@ class Solution {
         }
         Collections.sort(li);
         int count = 0;
-        while(li.size() > k){
-            count += li.remove(0);
+        for (int i = 0; i < li.size() - k; i++) {
+            count += li.get(i);
         }
         return count;
     }
