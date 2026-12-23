@@ -2,12 +2,10 @@ class Solution {
     boolean dfs(int i , ArrayList<ArrayList<Integer>> adj ,boolean[] visited , int destination){
         visited[i] = true;
         if(i == destination) return true;
-        boolean result = false;
         for(int c : adj.get(i)){
-            if(!visited[c])
-            result = result || dfs(c , adj, visited,destination);
+            if (!visited[c] && dfs(c, adj, visited, destination)) return true;
         }
-        return result;
+        return false;
     }
     public boolean validPath(int n, int[][] edges, int source, int destination) {
         ArrayList<ArrayList<Integer>> adj = new ArrayList<>();
