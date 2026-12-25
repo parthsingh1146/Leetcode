@@ -16,10 +16,6 @@ class Solution {
                 map.put(sValue,li);
             }
         }
-        List<List<String>> ans = new ArrayList<>();
-        for(String key : map.keySet()){
-            ans.add(map.get(key));
-        }
-        return ans;
+        return new ArrayList<>(map.values());
     }
 }
