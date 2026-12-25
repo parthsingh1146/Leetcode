@@ -1,34 +1,30 @@
 class Solution {
     int bfs(Deque<int[]> dq , int[][] grid , boolean[][] visited){
         int count = 0;
-        int minI = grid.length + 1;
-        int maxI = -1;
-        int minJ = grid[0].length + 1;
-        int maxJ = -1;
+        int m = grid.length;
+        int n = grid[0].length;
         int[][] directions = {
             {-1,0},{1,0},{0,-1},{0,1}
         };
+        boolean foundBoundry = false;
         while(!dq.isEmpty()){
             int[] curr = dq.poll();
-            minI = Math.min(curr[0] , minI);
-            maxI = Math.max(curr[0] , maxI);
-            minJ = Math.min(curr[1] , minJ);
-            maxJ = Math.max(curr[1] , maxJ);
+            if (curr[0] == 0 || curr[0] == m - 1 || curr[1] == 0 || curr[1] == n - 1){
+                foundBoundry = true;
+            }
             count++;
             for(int[] dir : directions){
                 int row = curr[0] + dir[0];
                 int col = curr[1] + dir[1];
 
-                if(row >= 0 && row < grid.length && col >= 0 && col < grid[0].length 
+                if(row >= 0 && row < m && col >= 0 && col < n 
                 && !visited[row][col] && grid[row][col] == 1 ){
                     visited[row][col] = true;
                     dq.offer(new int[]{row,col});
                 }
             }
         }
-        if(minI == 0 || maxI == grid.length - 1 || minJ == 0 || maxJ == grid[0].length - 1){
-            return 0;
-        }
+        if(foundBoundry) return 0;
         return count;
     }
     public int numEnclaves(int[][] grid) {
