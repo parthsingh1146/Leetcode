@@ -12,7 +12,7 @@ class Solution {
             int[] curr = dq.poll();
             int currI = curr[0];
             int currJ = curr[1];
-            li.add(new int[]{currI , currJ});
+            li.add(curr);
             minI = Math.min(currI , minI);
             maxI = Math.max(currI , maxI);
             minJ = Math.min(currJ , minJ);
