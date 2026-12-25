@@ -1,11 +1,11 @@
 class Solution {
+    private static final int[][] DIRECTIONS = {
+        {-1,0},{1,0},{0,-1},{0,1}
+    };
     int bfs(Deque<int[]> dq , int[][] grid , boolean[][] visited){
         int count = 0;
         int m = grid.length;
         int n = grid[0].length;
-        int[][] directions = {
-            {-1,0},{1,0},{0,-1},{0,1}
-        };
         boolean foundBoundry = false;
         while(!dq.isEmpty()){
             int[] curr = dq.poll();
@@ -13,7 +13,7 @@ class Solution {
                 foundBoundry = true;
             }
             count++;
-            for(int[] dir : directions){
+            for(int[] dir : DIRECTIONS){
                 int row = curr[0] + dir[0];
                 int col = curr[1] + dir[1];
 
