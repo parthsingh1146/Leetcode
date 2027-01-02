@@ -5,20 +5,19 @@ class Solution {
             set.add(n);
         }
         int maxLong = 0;
-        HashSet<Integer> visited = new HashSet<>();
-        for(int n : nums){
-            if(!set.contains(n - 1) && !visited.contains(n)){
+        for(int n : set){
+            if(!set.contains(n - 1)){
                 int count = 1;
                 int curr = n;
                 while(set.contains(curr + 1)){
                     count++;
                     curr++;
                 }
-                if(count > maxLong){
-                    maxLong = count;
-                }
+                maxLong = Math.max(count,maxLong);
             }
-            visited.add(n);
+            if(maxLong > (set.size()/2)){
+                return maxLong;
+            }
         }
         return maxLong;
     }
