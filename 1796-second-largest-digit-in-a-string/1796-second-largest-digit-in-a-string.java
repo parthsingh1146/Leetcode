@@ -1,10 +1,10 @@
 class Solution {
     public int secondHighest(String s) {
-        char[] sArr = s.toCharArray();
+        int n = s.length();
         int max = -1;
         int secMax = -1;
-        for(char c : sArr){
-            int num = c - '0';
+        for(int i = 0;i<n;i++){
+            int num = s.charAt(i) - '0';
             if(num >= 0 && num <= 9){
                 if(num > max){
                     secMax = max;
